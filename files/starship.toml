@@ -1,53 +1,98 @@
-# Starship prompt configuration
+# Starship prompt configuration — 1-line compact rainbow Powerline (p10k-rainbow style)
 "$schema" = 'https://starship.rs/config-schema.json'
 
-add_newline = true
+add_newline = false
 command_timeout = 1000
 
 format = """
-$username\
-$hostname\
+$os\
 $directory\
 $git_branch\
 $git_status\
 $docker_context\
+[](fg:prev_bg) """
+
+right_format = """
+$status\
 $cmd_duration\
-$line_break\
-$character"""
+$username\
+$hostname\
+$time"""
 
-[username]
-style_user = "bold cyan"
-style_root = "bold red"
-format = "[$user]($style)"
-show_always = false
+[os]
+disabled = false
+style = "bg:7 fg:232"
+format = "[ $symbol ]($style)"
 
-[hostname]
-ssh_only = true
-style = "bold yellow"
-format = "[@$hostname]($style) "
+[os.symbols]
+Alpine = ""
+Arch = ""
+CentOS = ""
+Debian = ""
+Fedora = ""
+Linux = ""
+Macos = ""
+Mint = ""
+Pop = ""
+Raspbian = ""
+Redhat = ""
+RockyLinux = ""
+SUSE = ""
+Ubuntu = ""
+Windows = "󰍲"
 
 [directory]
+style = "bg:4 fg:254 bold"
+read_only = " 󰌾"
+read_only_style = "bg:4 fg:1"
 truncation_length = 4
 truncate_to_repo = true
-style = "bold blue"
+truncation_symbol = "…/"
+home_symbol = " ~"
+format = "[](fg:prev_bg bg:4)[ $path ]($style)[$read_only]($read_only_style)"
 
 [git_branch]
-format = "on [$symbol$branch(:$remote_branch)]($style) "
-style = "bold purple"
+symbol = " "
+style = "bg:2 fg:0"
+format = "[](fg:prev_bg bg:2)[ $symbol$branch ]($style)"
 
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style) )'
-style = "bold red"
+style = "bg:2 fg:0 bold"
+format = "[($all_status$ahead_behind )]($style)"
 
 [docker_context]
-format = "via [$symbol$context]($style) "
+symbol = " "
+style = "bg:6 fg:0"
 only_with_files = true
+format = "[](fg:prev_bg bg:6)[ $symbol$context ]($style)"
+
+[status]
+disabled = false
+symbol = "✘"
+success_symbol = "✔"
+style = "bg:0 fg:1 bold"
+success_style = "bg:0 fg:2"
+format = "[](fg:0)[ $symbol( $maybe_int) ]($style)"
+map_symbol = false
 
 [cmd_duration]
 min_time = 2000
-format = "took [$duration]($style) "
-style = "bold yellow"
+style = "bg:3 fg:0"
+format = "[](fg:3 bg:prev_bg)[  $duration ]($style)"
 
-[character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
+[username]
+show_always = false
+style_user = "bg:238 fg:3"
+style_root = "bg:238 fg:1 bold"
+format = "[](fg:238 bg:prev_bg)[ $user]($style)"
+
+[hostname]
+ssh_only = true
+style = "bg:238 fg:3"
+format = "[@$hostname ]($style)"
+
+[time]
+disabled = false
+time_format = "%I:%M:%S %p"
+style = "bg:7 fg:0"
+format = "[](fg:7 bg:prev_bg)[  $time ]($style)"
