@@ -71,7 +71,7 @@ install_packages_macos() {
         return 0
     fi
     log "Installing packages via Homebrew..."
-    brew install zsh git curl htop btop fzf bat fastfetch starship || true
+    brew install git curl htop btop fzf bat fastfetch starship || true
 }
 
 install_starship() {
@@ -130,14 +130,14 @@ install_configs() {
 }
 
 set_default_shell() {
+    if [[ "${SHELL:-}" == */zsh ]]; then
+        log "Default shell is already ${SHELL}."
+        return 0
+    fi
     local zsh_bin
     zsh_bin="$(command -v zsh || true)"
     if [ -z "$zsh_bin" ]; then
         warn "zsh not found in PATH; skipping shell change."
-        return 0
-    fi
-    if [ "${SHELL:-}" = "$zsh_bin" ]; then
-        log "Default shell is already $zsh_bin."
         return 0
     fi
     log "Setting default shell for $USER to $zsh_bin..."

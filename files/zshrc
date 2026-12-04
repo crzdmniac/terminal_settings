@@ -1,4 +1,7 @@
-# Ensure user-local binaries (e.g., starship/pipx) are in PATH
+# Ensure Homebrew (Apple Silicon) and user-local binaries are in PATH
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
 export PATH="$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
 
 # Path to Oh My Zsh installation
