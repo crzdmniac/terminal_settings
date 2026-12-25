@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Idempotent terminal environment installer (Zsh + Oh My Zsh + Starship + modern CLI tools).
-# Works on Debian/Ubuntu (including Ubuntu 24.04) and macOS.
+# Works on Debian/Ubuntu (including Ubuntu 24.04), Fedora/RHEL (dnf), and macOS.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/crzdmniac/terminal_settings/main/install.sh | bash
@@ -62,6 +62,20 @@ install_packages_debian() {
                 warn "Unsupported arch ($arch) for fastfetch .deb; skipping fastfetch."
             fi
         fi
+    fi
+}
+
+install_packages_fedora() {
+    log "Installing base packages via dnf..."
+    $SUDO dnf install -y -q curl git zsh ca-certificates util-linux-user
+
+    local opt_pkgs=(htop btop fzf bat fastfetch)
+    if ! $SUDO dnf install -y -q "${opt_pkgs[@]}"; then
+        warn "Some optional packages were unavailable via dnf; installing available ones..."
+        local pkg
+        for pkg in "${opt_pkgs[@]}"; do
+            $SUDO dnf install -y -q "$pkg" || warn "Could not install $pkg via dnf; skipping."
+        done
     fi
 }
 
@@ -153,8 +167,10 @@ main() {
         Linux)
             if command -v apt-get >/dev/null 2>&1; then
                 install_packages_debian
+            elif command -v dnf >/dev/null 2>&1; then
+                install_packages_fedora
             else
-                warn "Non-Debian Linux detected; please install zsh, git, curl, fzf, btop, bat, fastfetch manually."
+                warn "Unsupported Linux package manager; please install zsh, git, curl, fzf, btop, bat, fastfetch manually."
             fi
             install_starship
             ;;
